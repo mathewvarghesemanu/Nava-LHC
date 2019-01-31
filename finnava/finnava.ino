@@ -20,7 +20,7 @@ void showElectron(int, int, int);
 void setup()
 {
   pixels.begin(); 
-  pixels.setPixelColor(180, pixels.Color(0, 150, 150));
+ // pixels.setPixelColor(80, pixels.Color(255 , 0, 150));
 }
 
 void loop()
@@ -34,7 +34,7 @@ void showElectron(int starting, int stopping, int delayval)
 {
   for ( int i = starting; i < stopping; i++)
   {
-    pixels.setPixelColor(i, pixels.Color(0, 150, 150)); 
+    pixels.setPixelColor(i, pixels.Color(255, 0, 150)); 
     pixels.show(); 
     delay(delayval);
     pixels.setPixelColor(i, pixels.Color(0, 0, 0));
