@@ -19,21 +19,21 @@ void showElectron(int, int, int);
 void showTransit(int ,int ,int ,int , int );
 void showCollider(int , int , int );
 
-#define boosterstart=0
-  #define boosterstop=82
-  #define syncstart=83
-  #define syncstop=132
-  #define sync2supersyncstart=146
-  #define sync2supersyncstop=169
-  #define supersyncstart=170
-  #define supersyncstop=211
-  #define supersyncstop=211
-  #define supersync2colliderstart1=223
-  #define supersync2colliderstart2=269
-  #define supersync2colliderstop1=230
-  #define supersync2colliderstop2=283  
-  #define colliderstart=284
-  #define colliderstop=567
+#define boosterstart 0
+  #define boosterstop 82
+  #define syncstart 83
+  #define syncstop 132
+  #define sync2supersyncstart 146
+  #define sync2supersyncstop 169
+  #define supersyncstart 170
+  #define supersyncstop 211
+  #define supersyncstop 211
+  #define supersync2colliderstart1 223
+  #define supersync2colliderstart2 269
+  #define supersync2colliderstop1 230
+  #define supersync2colliderstop2 283  
+  #define colliderstart 284
+  #define colliderstop 567
   
 void setup()
 {
@@ -41,9 +41,13 @@ void setup()
   // pixels.setPixelColor(80, pixels.Color(255 , 0, 150));
 }
 
+int flag=1;
 
 void loop()
 {
+if (flag==1)
+
+  {
   //******************Section Booster******************
   showElectron(boosterstart, boosterstop, delayBooster);
 
@@ -56,16 +60,18 @@ showElectron(sync2supersyncstart, sync2supersyncstop, delayTransit);
 
  //******************Section supersync*****************
 for(int i=0;i<5;i++)
-   showElectron(supersyncstart, supersyncstop, delaySuperSync;
+   showElectron(supersyncstart, supersyncstop, delaySuperSync);
 
 //******************Section upersync2colliderTransit*****************
- showTransit(supersync2colliderstart1, supersync2colliderstart2, supersync2colliderstop1,persync2colliderstop2, delayTransit;
+ showTransit(supersync2colliderstart1, supersync2colliderstart2, supersync2colliderstop1,supersync2colliderstop2, delayTransit);
 
 
 //******************Section collider*****************
+showElectron(colliderstart, colliderstart, delayCollider);
 
 
   }
+}
 void showElectron(int starting, int stopping, int delayval)
 {
   for ( int i = starting; i < stopping; i++)
@@ -106,7 +112,7 @@ void showCollider(int starting, int stopping, int delayval)
     delay(delayCollider);
     pixels.setPixelColor(i, pixels.Color(0, 0, 0));
     pixels.setPixelColor(stopping-i, pixels.Color(0, 0, 0));
-    pixels.show();a
+    pixels.show();
   }
 }
 
