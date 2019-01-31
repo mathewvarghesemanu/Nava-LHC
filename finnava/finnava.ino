@@ -16,6 +16,8 @@ Adafruit_NeoPixel pixels = Adafruit_NeoPixel(NUMPIXELS, PIN, NEO_GRB + NEO_KHZ80
 int delayval = 20; // delay for half a second
 int delayBooster = 80, delaySync = 50, delaySuperSync = 20, delayCollider = 5,delayTransit=100;
 void showElectron(int, int, int);
+void showTransit(int ,int ,int ,int , int );
+void showCollider(int , int , int );
 
 #define boosterstart=0
   #define boosterstop=82
@@ -56,8 +58,11 @@ showElectron(sync2supersyncstart, sync2supersyncstop, delayTransit);
 for(int i=0;i<5;i++)
    showElectron(supersyncstart, supersyncstop, delaySuperSync;
 
+//******************Section upersync2colliderTransit*****************
+ showTransit(supersync2colliderstart1, supersync2colliderstart2, supersync2colliderstop1,persync2colliderstop2, delayTransit;
 
 
+//******************Section collider*****************
 
 
   }
@@ -70,6 +75,38 @@ void showElectron(int starting, int stopping, int delayval)
     delay(delayval);
     pixels.setPixelColor(i, pixels.Color(0, 0, 0));
     pixels.show();
+  }
+}
+
+void showTransit(int starting1,int starting2, int stopping1,int stopping2, int delayval)
+{
+  for ( int i = starting1,j=starting2; i < stopping1&&i<stopping2; i++,j++)
+  {
+    pixels.setPixelColor(i, pixels.Color(255, 0, 150));
+    pixels.setPixelColor(j, pixels.Color(255, 0, 150));
+    pixels.show();
+    delay(delayval);
+    pixels.setPixelColor(i, pixels.Color(0, 0, 0));
+    pixels.setPixelColor(j, pixels.Color(0, 0, 0));
+    pixels.show();
+  }
+}
+void showCollider(int starting, int stopping, int delayval)
+{
+  for ( int i = starting; i < stopping; i++)
+  {
+    int number=stopping-starting;
+    pixels.setPixelColor(i, pixels.Color(255, 0, 150));
+    pixels.setPixelColor(stopping-i, pixels.Color(255, 0, 150));
+    pixels.show();
+    delay(delayval);
+    pixels.setPixelColor(i, pixels.Color(0, 0, 0));
+    pixels.show();
+    pixels.show();
+    delay(delayCollider);
+    pixels.setPixelColor(i, pixels.Color(0, 0, 0));
+    pixels.setPixelColor(stopping-i, pixels.Color(0, 0, 0));
+    pixels.show();a
   }
 }
 
